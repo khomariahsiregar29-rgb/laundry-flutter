@@ -59,23 +59,26 @@ class _LaundryHomePageState extends State<LaundryHomePage> {
 
   int get _pricePerKg => _prices[_selectedService] ?? 5000;
 
-  int _formatRupiah(int value) => value;
-
   String _rupiah(int value) {
-    final digits = _formatRupiah(value).toString();
+    final digits = value.toString();
     final buffer = StringBuffer();
+
     for (int i = 0; i < digits.length; i++) {
       buffer.write(digits[i]);
       final remaining = digits.length - i - 1;
-      if (remaining > 0 && remaining % 3 == 0) buffer.write('.');
+      if (remaining > 0 && remaining % 3 == 0) {
+        buffer.write('.');
+      }
     }
-    return 'Rp${buffer.toString()}';
+    return 'Rp$buffer';
   }
 
   void _addOrder() {
     if (!_formKey.currentState!.validate()) return;
 
-    final weight = double.parse(_weightController.text.trim().replaceAll(',', '.'));
+    final weight = double.parse(
+      _weightController.text.trim().replaceAll(',', '.'),
+    );
     final total = (weight * _pricePerKg).round();
 
     setState(() {
@@ -108,7 +111,10 @@ class _LaundryHomePageState extends State<LaundryHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final totalIncome = _orders.fold<int>(0, (sum, order) => sum + order.total);
+    final totalIncome = _orders.fold<int>(
+      0,
+      (sum, order) => sum + order.total,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -132,8 +138,11 @@ class _LaundryHomePageState extends State<LaundryHomePage> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.local_laundry_service,
-                      color: Colors.white, size: 42),
+                  const Icon(
+                    Icons.local_laundry_service,
+                    color: Colors.white,
+                    size: 42,
+                  ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
@@ -198,20 +207,18 @@ class _LaundryHomePageState extends State<LaundryHomePage> {
                           ),
                           const SizedBox(height: 12),
                           DropdownButtonFormField<String>(
-                            value: _selectedService,
+                            initialValue: _selectedService,
                             decoration: const InputDecoration(
                               labelText: 'Jenis layanan',
                               prefixIcon: Icon(Icons.local_laundry_service),
                               border: OutlineInputBorder(),
                             ),
-                            items: _prices.keys
-                                .map(
-                                  (service) => DropdownMenuItem<String>(
-                                    value: service,
-                                    child: Text(service),
-                                  ),
-                                )
-                                .toList(),
+                            items: _prices.keys.map((service) {
+                              return DropdownMenuItem<String>(
+                                value: service,
+                                child: Text(service),
+                              );
+                            }).toList(),
                             onChanged: (value) {
                               if (value != null) {
                                 setState(() => _selectedService = value);
@@ -233,8 +240,11 @@ class _LaundryHomePageState extends State<LaundryHomePage> {
                               final weight = double.tryParse(
                                 (value ?? '').trim().replaceAll(',', '.'),
                               );
-                              if (weight == null || !weight.isFinite || weight <= 0 || weight > 10000) {
-                                return 'Masukkan berat lebih dari 0 kg';
+                              if (weight == null ||
+                                  !weight.isFinite ||
+                                  weight <= 0 ||
+                                  weight > 10000) {
+                                return 'Masukkan berat lebih dari 0 dan maksimal 10.000 kg';
                               }
                               return null;
                             },
@@ -322,9 +332,7 @@ class _LaundryHomePageState extends State<LaundryHomePage> {
                       order.customer,
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    subtitle: Text(
-                      '${order.service} • ${order.weight} kg',
-                    ),
+                    subtitle: Text('${order.service} • ${order.weight} kg'),
                     trailing: Text(
                       _rupiah(order.total),
                       style: const TextStyle(
