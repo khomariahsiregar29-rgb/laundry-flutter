@@ -1,9 +1,41 @@
 # Laundry Bersih
 
-Aplikasi Flutter sederhana untuk mencatat pesanan dan menghitung biaya laundry. Data disimpan sementara selama aplikasi berjalan.
+Aplikasi Laundry Sederhana berbasis Flutter untuk mencatat pesanan pelanggan dan menghitung biaya laundry. Data pesanan disimpan sementara selama aplikasi berjalan.
 
-## Build APK di GitHub
-Unggah isi folder ini ke repository GitHub, termasuk `.github/workflows/build-apk.yml`. Buka Actions > Build Laundry APK > Run workflow. Setelah sukses, buka hasil run dan unduh artifact Laundry-APK. Ekstrak ZIP hasil unduhan untuk mendapatkan app-release.apk.
+## Identitas
 
-## Lokal
-Jalankan `flutter create --platforms=android --project-name aplikasi_laundry_flutter .`, `flutter pub get`, lalu `flutter build apk --release`.
+- Nama: Nur Khomariah Siregar
+- NIM: 701240005
+- Program Studi: Sistem Informasi
+- Mata Kuliah: Pemrograman Mobile
+
+## Fitur
+
+- Memasukkan data pelanggan.
+- Memilih layanan laundry.
+- Memasukkan berat cucian.
+- Menghitung total biaya laundry.
+- Menampilkan daftar pesanan.
+
+## Unduh APK
+
+[Unduh APK melalui GitHub Releases v1.0.0](https://github.com/khomariahsiregar29-rgb/laundry-flutter/releases/tag/v1.0.0)
+
+Pada bagian **Assets**, pilih `app-release.apk`.
+
+## Menjalankan proyek
+
+Pastikan Flutter dan Android SDK sudah terpasang. Buka terminal di folder proyek, lalu jalankan:
+
+```bash
+flutter pub get
+flutter run
+```
+
+Untuk membuat APK release:
+
+```bash
+flutter build apk --release
+```
+
+Hasil APK ada di `build/app/outputs/flutter-apk/app-release.apk`.
