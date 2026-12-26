@@ -17,13 +17,28 @@ Aplikasi Laundry Sederhana berbasis Flutter untuk mencatat pesanan pelanggan dan
 - Menghitung total biaya laundry.
 - Menampilkan daftar pesanan.
 
+## Tampilan Aplikasi
+
+### Beranda
+![Beranda](screenshots/fto%20apk/Beranda%2001.jpeg)
+
+### Nama dan pilihan layanan
+![Form pesanan](screenshots/fto%20apk/nama%20dan%20pilihan%2002.jpeg)
+
+### Pesanan
+![Pesanan](screenshots/fto%20apk/Pesanana%2003.jpeg)
+
+## Video Tutorial
+
+[Video tutorial aplikasi](screenshots/video%20apk/video%20tutorial.mp4)
+
 ## Unduh APK
 
-[Unduh APK melalui GitHub Releases v1.0.0](https://github.com/khomariahsiregar29-rgb/laundry-flutter/releases/tag/v1.0.0)
+[GitHub Releases v1.0.0](https://github.com/khomariahsiregar29-rgb/laundry-flutter/releases/tag/v1.0.0)
 
-Pada bagian **Assets**, pilih `app-release.apk`.
+Pada bagian Assets, pilih `app-release.apk`.
 
-## Menjalankan proyek
+## Menjalankan Proyek
 
 Pastikan Flutter dan Android SDK sudah terpasang. Buka terminal di folder proyek, lalu jalankan:
 
@@ -32,7 +47,7 @@ flutter pub get
 flutter run
 ```
 
-Untuk membuat APK release:
+## Membuat APK Release
 
 ```bash
 flutter build apk --release
